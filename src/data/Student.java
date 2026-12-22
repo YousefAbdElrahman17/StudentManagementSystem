@@ -7,8 +7,6 @@ public class Student {
     private double mathGrade =0;
     private double scienceGrade=0;
     private static int studentCount = 0;
-    private static int passCount =0;
-    private static int failCount =0;
 
     public Student(int id, String name){
         this(id,name,0.0,0.0);
@@ -56,7 +54,7 @@ public class Student {
         return scienceGrade;
     }
 
-    public int getStudentCount(){
+    public static int getStudentCount(){
         return studentCount;
     }
 
