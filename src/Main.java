@@ -1,17 +1,28 @@
 import data.*;
-import helper.*;
+import static helper.HelperMethods.*;
 
 import java.util.Scanner;
 
 public class  Main{
 
-
-    public static void main(){
+    public static void main(String[] args){
 
         Scanner in = new Scanner(System.in);
 
+        int studentNumber;
 
-        // ------------- menu ----------------
+        do{
+            studentNumber = readInt(in, "Enter number of students: ");
+
+            if(studentNumber <= 0){
+                System.out.println("Number must be positive.");
+            }
+
+        }while(studentNumber <= 0);
+
+        Student[] students = new Student[studentNumber];
+        registerStudents(students, in);
+
         menu: while(true){
                 System.out.print("""
                         ==== Student management system ====
@@ -25,33 +36,22 @@ public class  Main{
                         0. Exit
                         ===================================
                         """);
-                System.out.print(": ");
-                int choice = Integer.parseInt(in.nextLine());
+                System.out.print("Choose an option: ");
+                int choice = readInt(in, "Choose an option: ");;
                 switch(choice){
-
-
-//                  case 0 -> exit();
+                    case 1 -> displayAll(students);
+                    case 2 -> searchById(students,in);
+                    case 3 -> updateGrades(students,in);
+                    case 4 -> displayHighestAverage(students);
+                    case 5 -> displayPassedStudents(students);
+                    case 6 -> displayPassFailTotals(students);
+                    case 7 -> displayStudentsSortedByAverage(students);
+                    case 0 -> {
+                        System.out.println("Goodbye.");
+                        break menu;
+                    }
                     default -> System.out.println("Invalid option.");
                 }
         }
-
-
-
-        /*
-           switch (choice) {
-                case 1 -> displaySeats(seats, rowsNum, colsNum);
-                case 2 -> bookSeat(seats, rowsNum, colsNum);
-                case 3 -> cancelBooking(seats, rowsNum, colsNum);
-                case 4 -> showAllMovies(moviesNames);
-                case 5 -> showSeatsStatus(rowsNum, colsNum);
-                case 0 -> {
-                    exit();
-                    break menu;
-                }
-                default -> System.out.println("Invalid option.");
-         */
-
     }
-
-
 }
